@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Merry Christmas ❤️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas&display=swap');
+
+  body {
+    margin: 0;
+    background: linear-gradient(to bottom, #004d40, #002b36);
+    color: #fff;
+    font-family: 'Mountains of Christmas', cursive;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  header {
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-shadow: 0 0 8px #f44336;
+    margin-bottom: 0.2em;
+    letter-spacing: 2px;
+  }
+
+  .snowflake {
+    position: fixed;
+    top: -10px;
+    color: #fff;
+    user-select: none;
+    font-size: 1.2rem;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes fall {
+    0% {
+      transform: translateY(-10px);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+
+  nav {
+    margin-bottom: 40px;
+  }
+
+  nav a {
+    color: #f44336;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 12px;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    transition: color 0.3s;
+  }
+  nav a:hover, nav a:focus {
+    color: #ffd54f;
+  }
+
+  .message {
+    font-size: clamp(1rem, 3vw, 1.8rem);
+    max-width: 600px;
+    line-height: 1.4;
+    text-align: center;
+    text-shadow: 0 0 6px #b71c1c;
+    margin-bottom: 2em;
+  }
+
+  button {
+    background: #f44336;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    color: white;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    cursor: pointer;
+    box-shadow: 0 4px 8px #b71c1c;
+    transition: background 0.3s;
+    max-width: 90vw;
+  }
+
+  button:hover, button:focus {
+    background: #d32f2f;
+    outline: none;
+  }
+
+  /* Christmas lights */
+  .light {
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    box-shadow: 0 0 8px, 0 0 15px;
+    animation-name: blink;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes blink {
+    0% {opacity: 1;}
+    100% {opacity: 0.3;}
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎄 Merry Christmas, Love! 🎄</h1>
+</header>
+
+<nav aria-label="Main Navigation">
+  <a href="index.html">Christmas</a>
+  <a href="page1.html">Monthsary</a>
+  <a href="page2.html">Our Memories</a>
+</nav>
+
+<div class="message" role="main">
+  Belated Merry Christmas, my beautiful Shanetty! As I celebrate today, 
+  I can’t help but feel so incredibly grateful that you are in my life. 
+  You are the greatest gift I’ve ever received, and I am so thankful for all the happiness you bring me every day. 
+  My only wish this holiday season is that this is just the first of many, many more Christmases we will spend together. 
+  I look forward to making more memories with you in the years to come. I love you so much!
+</div>
+
+<button id="toggleLights" aria-pressed="false" aria-label="Toggle Christmas lights">
+  Turn On Christmas Lights ✨
+</button>
+
+<!-- Optional background festive music -->
+<audio id="bg-music" src="song1.mp3" loop preload="auto"></audio>
+
+<button id="toggleMusic" style="margin-top: 15px; background:#00695c; border:none; border-radius: 20px; padding: 10px 20px; color: white; font-size:1rem; cursor:pointer;">
+  🎵 Play Music
+</button>
+
+<script>
+  // Snowflake generator optimized for mobile
+  function createSnowflake() {
+    const snowflake = document.createElement('div');
+    snowflake.classList.add('snowflake');
+    snowflake.style.left = Math.random() * window.innerWidth + 'px';
+    // Smaller size for phones
+    snowflake.style.fontSize = (Math.random() * 8 + 8) + 'px';
+    snowflake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+    snowflake.textContent = '❄️';
+    document.body.appendChild(snowflake);
+
+    setTimeout(() => {
+      snowflake.remove();
+    }, 12000);
+  }
+
+  setInterval(createSnowflake, 350);
+
+  // Christmas Lights toggle
+  let lightsOn = false;
+  const btn = document.getElementById('toggleLights');
+  let lightElements = [];
+
+  btn.addEventListener('click', () => {
+    if (!lightsOn) {
+      lightsOn = true;
+      btn.textContent = 'Turn Off Christmas Lights ❌';
+      btn.setAttribute('aria-pressed', 'true');
+      addLights();
+    } else {
+      lightsOn = false;
+      btn.textContent = 'Turn On Christmas Lights ✨';
+      btn.setAttribute('aria-pressed', 'false');
+      removeLights();
+    }
+  });
+
+  function addLights() {
+    for (let i = 0; i < 20; i++) {
+      const light = document.createElement('div');
+      light.classList.add('light');
+      light.style.backgroundColor = getRandomColor();
+      light.style.left = Math.random() * window.innerWidth + 'px';
+      light.style.top = Math.random() * window.innerHeight + 'px';
+      light.style.animationDuration = (Math.random() * 2 + 1) + 's';
+      document.body.appendChild(light);
+      lightElements.push(light);
+    }
+  }
+
+  function removeLights() {
+    lightElements.forEach(el => el.remove());
+    lightElements = [];
+  }
+
+  function getRandomColor() {
+    const colors = ['#f44336', '#ffeb3b', '#4caf50', '#2196f3', '#e91e63', '#ff9800'];
+    return colors[Math.floor(Math.random() * colors.length)];
+  }
+
+  // Background music toggle (mobile friendly)
+  const music = document.getElementById('bg-music');
+  const musicBtn = document.getElementById('toggleMusic');
+
+  musicBtn.addEventListener('click', () => {
+    if (music.paused) {
+      music.play();
+      musicBtn.textContent = '🔈 Pause Music';
+    } else {
+      music.pause();
+      musicBtn.textContent = '🎵 Play Music';
+    }
+  });
+
+  // Pause music on page unload (good practice)
+  window.addEventListener('pagehide', () => {
+    if (!music.paused) music.pause();
+  });
+</script>
+
+</body>
+</html>

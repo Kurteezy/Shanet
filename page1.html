@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Monthsary 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script&display=swap" rel="stylesheet" />
+
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #ffd0df, #f9e2ec);
+    font-family: 'Great Vibes', cursive;
+    color: #a62451;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 20px;
+    user-select: none;
+  }
+
+  nav {
+    margin-top: 10px;
+    display: flex;
+    gap: 25px;
+  }
+  nav a {
+    text-decoration: none;
+    font-family: 'Dancing Script', cursive;
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: #a62451;
+    transition: color 0.3s ease;
+  }
+  nav a:hover, nav a:focus {
+    color: #5c0d2e;
+    outline: none;
+  }
+
+  h1 {
+    font-size: 3.8rem;
+    margin: 30px 0 10px;
+    text-shadow: 0 0 8px #f9d0db;
+  }
+
+  #heartBtn {
+    font-size: 5rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: #d81e5b;
+    filter: drop-shadow(0 0 5px #ffb0ca);
+    transition: transform 0.2s ease;
+    outline: none;
+    position: relative;
+  }
+  #heartBtn:hover, #heartBtn:focus {
+    transform: scale(1.2);
+    color: #ff2a72;
+  }
+
+  /* Permanent visible message section */
+  #permanentMsg {
+    margin-top: 25px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: #d81e5b;
+    text-align: center;
+    user-select: text;
+  }
+
+  /* Surprise message (appears and fades) */
+  #surpriseMsg {
+    margin-top: 15px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    color: #ff3864;
+    min-height: 2.2em;
+    text-align: center;
+    user-select: text;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  #surpriseMsg.show {
+    opacity: 1;
+  }
+
+  /* Floating hearts animation */
+  .floating-heart {
+    position: fixed;
+    font-size: 1.8rem;
+    color: #ff2a72;
+    user-select: none;
+    pointer-events: none;
+    animation: floatUp 1.8s ease forwards;
+    filter: drop-shadow(0 0 6px #ff7aa9);
+    will-change: transform, opacity;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-120px) scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  /* Nav buttons container */
+  #controls {
+    margin-top: 40px;
+    display: flex;
+    gap: 35px;
+    justify-content: center;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  button.navBtn {
+    background: transparent;
+    border: 2.6px solid #d81e5b;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.6rem;
+    color: #d81e5b;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    line-height: 1;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    user-select: none;
+  }
+  button.navBtn:hover, button.navBtn:focus {
+    background-color: #d81e5b;
+    color: #fff0f2;
+    outline: none;
+  }
+
+  /* Play Music Button */
+  #playMusicBtn {
+    margin-top: 24px;
+    background: #d81e5b;
+    color: #fff0f2;
+    border: none;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    padding: 10px 36px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(216, 29, 91, 0.7);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    user-select: none;
+  }
+  #playMusicBtn:hover, #playMusicBtn:focus {
+    background: #ff2a72;
+    box-shadow: 0 8px 20px rgba(255, 42, 114, 0.85);
+    outline: none;
+  }
+</style>
+</head>
+
+<body>
+<nav>
+  <a href="index.html">Christmas 🎄</a>
+  <a href="page1.html" aria-current="page">Monthsary 💕</a>
+  <a href="page2.html">Memories 💌</a>
+</nav>
+
+<h1>Happy Monthsary!</h1>
+
+<button id="heartBtn" aria-label="Tap the heart to show love">❤️</button>
+
+<!-- Permanent message section always visible -->
+<div id="permanentMsg">Happy Monthsary, my lablab! I want to take a moment to remind you how much you truly mean to me and how committed I am to you. No matter what happens or what challenges we might face, I promise to stay by your side and be there for you through everything. I will always treat you right, respect you, and stay loyal only to you because you are the only person I want. You have my heart, and I will never do anything to hurt you or lose what we have. I love you more than words can say.</div>
+
+<!-- Surprise message appears only when heart clicked -->
+<div id="surpriseMsg" aria-live="polite" role="status"></div>
+
+
+<!-- Play Music button -->
+<button id="playMusicBtn" aria-label="Play or pause music"> Play Music</button>
+
+<audio id="bgMusic" preload="auto" loop src="song2.mp3"></audio>
+
+<script>
+  const heartBtn = document.getElementById('heartBtn');
+  const surpriseMsg = document.getElementById('surpriseMsg');
+  const playMusicBtn = document.getElementById('playMusicBtn');
+  const bgMusic = document.getElementById('bgMusic');
+
+  heartBtn.addEventListener('click', () => {
+    // Show surprise message
+    surpriseMsg.textContent = "I can't wait to marry you!";
+    surpriseMsg.classList.add('show');
+    setTimeout(() => {
+      surpriseMsg.classList.remove('show');
+    }, 3500);
+
+    // Create multiple floating hearts on click
+    for (let i = 0; i < 10; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.textContent = '❤️';
+
+      // Random horizontal position near button
+      const rect = heartBtn.getBoundingClientRect();
+      const x = rect.left + rect.width / 2 + (Math.random() - 0.5) * 80;
+      const y = rect.top + rect.height / 2 + (Math.random() - 0.5) * 40;
+
+      heart.style.left = `${x}px`;
+      heart.style.top = `${y}px`;
+
+      document.body.appendChild(heart);
+
+      // Remove heart after animation ends
+      heart.addEventListener('animationend', () => heart.remove());
+    }
+  });
+
+  // Play Music button toggle
+  playMusicBtn.addEventListener('click', () => {
+    if (bgMusic.paused) {
+      bgMusic.play();
+      playMusicBtn.textContent = '🔈 Pause Music';
+    } else {
+      bgMusic.pause();
+      playMusicBtn.textContent = '🎵 Play Music';
+    }
+  });
+
+  // (Optional) dummy prev/next button handlers for UI consistency
+  document.getElementById('prev').onclick = () => alert('Previous clicked!');
+  document.getElementById('next').onclick = () => alert('Next clicked!');
+</script>
+
+</body>
+</html>

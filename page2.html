@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Our Memories ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Great Vibes', cursive;
+    background: #f5e8dc;
+    color: #5a3e1b;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+    padding-bottom: 80px;
+    position: relative;
+  }
+
+  nav {
+    margin-top: 20px;
+    display: flex;
+    gap: 30px;
+  }
+
+  nav a {
+    text-decoration: none;
+    font-weight: 600;
+    color: #8a5a2b;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+  }
+  nav a:hover, nav a:focus {
+    color: #5a3e1b;
+    outline: none;
+  }
+
+  h1 {
+    margin: 20px 0 10px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.4rem;
+    color: #5a3e1b;
+    text-shadow:
+      1px 1px 0 #d3b48c,
+      2px 2px 4px rgba(101, 71, 37, 0.35);
+  }
+
+  #main-container {
+    margin-top: 20px;
+    width: 340px;
+    height: 240px;
+    position: relative;
+    background: #f7ede0;
+    border-radius: 28px;
+    box-shadow:
+      0 6px 12px rgba(0,0,0,0.08),
+      inset 0 0 25px #e2d2b5;
+    overflow: visible;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .envelope {
+    width: 340px;
+    height: 240px;
+    background: linear-gradient(135deg, #faeee3, #d9c9b6);
+    border-radius: 28px;
+    box-shadow:
+      3px 6px 10px rgba(100, 60, 10, 0.15),
+      inset 0 4px 12px #b59c7e;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    width: 340px;
+    height: 130px;
+    background: linear-gradient(135deg, #a67c52, #d9c9b6);
+    border-radius: 28px 28px 0 0;
+    box-shadow: inset 0 4px 18px rgba(75, 52, 30, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+  }
+
+  .heart-icon {
+    font-size: 3.4rem;
+    color: #a7543e;
+    filter: drop-shadow(0 0 5px #c6a389);
+    animation: pulseHeart 2s infinite ease-in-out;
+  }
+
+  @keyframes pulseHeart {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+
+  .envelope-body {
+    position: absolute;
+    bottom: 0;
+    width: 340px;
+    height: 110px;
+    background: linear-gradient(135deg, #dfd3b2, #b9a473);
+    border-radius: 0 0 28px 28px;
+    box-shadow: inset 0 3px 8px rgba(115, 95, 65, 0.3);
+  }
+
+  /* Hide envelope when open */
+  .envelope.hidden {
+    display: none;
+  }
+
+  /* Picture styling */
+  .picture {
+    position: absolute;
+    width: 300px;
+    height: 200px;
+    border-radius: 20px;
+    box-shadow:
+      0 12px 28px rgba(60, 40, 10, 0.45);
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+    pointer-events: none;
+    filter: sepia(0.45) contrast(1.2) saturate(0.9);
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  .picture.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Controls */
+  #controls {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 38px;
+  }
+
+  button.navBtn {
+    background: transparent;
+    border: 2.6px solid #a47a4f;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.6rem;
+    color: #a47a4f;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    line-height: 1;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    user-select: none;
+  }
+  button.navBtn:hover, button.navBtn:focus {
+    background-color: #a47a4f;
+    color: #fff7e8;
+    outline: none;
+  }
+
+  /* Play Music Button */
+  #playMusicBtn {
+    margin-top: 14px;
+    background: #a47a4f;
+    color: #fff7e8;
+    border: none;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    padding: 10px 30px;
+    border-radius: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(164, 122, 79, 0.6);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    user-select: none;
+  }
+  #playMusicBtn:hover, #playMusicBtn:focus {
+    background: #c19f66;
+    box-shadow: 0 6px 16px rgba(193, 159, 102, 0.8);
+    outline: none;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Christmas 🎄</a>
+  <a href="page1.html">Monthsary 💕</a>
+  <a href="page2.html" aria-current="page">Memories 💌</a>
+</nav>
+
+<h1>Here are my favorite selfies!</h1>
+<div id="main-container" role="region" aria-live="polite" aria-label="Photo envelope container">
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Envelope to open photos">
+    <div class="envelope-flap">
+      <span class="heart-icon" aria-hidden="true">📷</span>
+    </div>
+    <div class="envelope-body"></div>
+  </div>
+  <img class="picture" id="picture" alt="Memory photo" />
+</div>
+
+<div id="controls" aria-label="Photo navigation">
+  <button id="prev" class="navBtn" aria-label="Previous photo">←</button>
+  <button id="next" class="navBtn" aria-label="Next photo">→</button>
+</div>
+
+<button id="playMusicBtn" aria-label="Play or pause music"> 🎼Play Music</button>
+
+<audio id="openSound" preload="auto" src="https://actions.google.com/sounds/v1/camera/camera_shutter_click_03.ogg"></audio>
+<audio id="closeSound" preload="auto" src="https://actions.google.com/sounds/v1/camera/camera_shutter_click_02.ogg"></audio>
+<audio id="bgMusic" preload="auto" loop src="song3.mp3"></audio>
+
+<script>
+  const photos = [
+    'image1.jpg',
+    '15.jpg',
+    '16.jpg',
+    'image4.jpg',
+    'image5.jpg',
+    'image6.jpg',
+    'image7.jpg',
+    'image8.jpg',
+    'image9.jpg',
+    'image10.jpg',
+    'image11.jpg',
+    'image12.jpg',
+    'image13.jpg',
+    'image14.jpg',
+  ];
+
+  let index = 0;
+  let isOpen = false;
+  let isSliding = false;
+
+  const envelope = document.getElementById('envelope');
+  const picture = document.getElementById('picture');
+  const openSound = document.getElementById('openSound');
+  const closeSound = document.getElementById('closeSound');
+  const bgMusic = document.getElementById('bgMusic');
+  const playMusicBtn = document.getElementById('playMusicBtn');
+
+  function updatePhoto() {
+    picture.src = photos[index];
+  }
+
+  function openEnvelope() {
+    if (isOpen) return;
+    isOpen = true;
+    envelope.classList.add('hidden');
+    envelope.setAttribute('aria-pressed', 'true');
+    openSound.currentTime = 0;
+    openSound.play();
+
+    picture.classList.add('visible');
+  }
+
+  function closeEnvelope() {
+    if (!isOpen) return;
+    isOpen = false;
+    envelope.classList.remove('hidden');
+    envelope.setAttribute('aria-pressed', 'false');
+
+    picture.classList.remove('visible');
+    closeSound.currentTime = 0;
+    closeSound.play();
+  }
+
+  envelope.addEventListener('click', () => {
+    if (isSliding) return;
+    if (isOpen) {
+      closeEnvelope();
+    } else {
+      openEnvelope();
+    }
+  });
+
+  picture.addEventListener('click', () => {
+    closeEnvelope();
+  });
+
+  // Keyboard accessibility
+  envelope.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (isOpen) closeEnvelope();
+      else openEnvelope();
+    }
+  });
+
+  // Slide nav with simple fade (disable if open)
+  function slide(direction) {
+    if (isSliding || isOpen) return;
+    isSliding = true;
+
+    // Fade out envelope
+    envelope.style.transition = 'opacity 0.4s ease';
+    envelope.style.opacity = 0;
+
+    envelope.addEventListener('transitionend', function handler() {
+      envelope.removeEventListener('transitionend', handler);
+
+      index = direction === 'next'
+        ? (index + 1) % photos.length
+        : (index - 1 + photos.length) % photos.length;
+
+      updatePhoto();
+
+      // Fade in envelope
+      envelope.style.opacity = 1;
+      isSliding = false;
+    });
+  }
+
+  document.getElementById('next').onclick = () => slide('next');
+  document.getElementById('prev').onclick = () => slide('prev');
+
+  // Music play/pause button
+  playMusicBtn.addEventListener('click', () => {
+    if (bgMusic.paused) {
+      bgMusic.play();
+      playMusicBtn.textContent = '🔈 Pause Music';
+    } else {
+      bgMusic.pause();
+      playMusicBtn.textContent = '🎵 Play Music';
+    }
+  });
+
+  updatePhoto();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Love Notes ❤️</title>
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(45deg, #ffafbd, #ffc3a0);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #6b0f1a;
+  }
+
+  nav {
+    margin: 20px 0;
+  }
+  nav a {
+    text-decoration: none;
+    font-weight: 600;
+    color: #6b0f1a;
+    margin: 0 15px;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+  }
+  nav a:hover {
+    color: #3a0000;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 1px 4px rgba(255, 255, 255, 0.6);
+  }
+
+  form {
+    display: flex;
+    margin-bottom: 10px;
+    width: 300px;
+  }
+
+  input[type="text"] {
+    flex-grow: 1;
+    padding: 10px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 20px 0 0 20px;
+    outline: none;
+  }
+
+  button {
+    padding: 10px 15px;
+    font-size: 1.1rem;
+    border: none;
+    background: #6b0f1a;
+    color: white;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  button:hover {
+    background: #3a0000;
+  }
+
+  #notes-container {
+    position: relative;
+    width: 100vw;
+    height: 70vh;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    background: rgba(255, 255, 255, 0.6);
+    overflow: hidden;
+  }
+
+  .note {
+    position: absolute;
+    background: #fff0f5;
+    border: 2px solid #6b0f1a;
+    border-radius: 12px;
+    padding: 10px 15px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #6b0f1a;
+    white-space: nowrap;
+    user-select: none;
+    cursor: grab;
+    box-shadow: 0 3px 8px rgba(107, 15, 26, 0.3);
+    transition: transform 0.3s ease;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Christmas</a>
+  <a href="page1.html">Monthsary</a>
+  <a href="page2.html">Our Memories</a>
+  <a href="page3.html">Love Notes</a>
+</nav>
+
+<h1>Love Notes</h1>
+
+<form id="note-form">
+  <input type="text" id="note-input" placeholder="Write a love note..." maxlength="50" required />
+  <button type="submit">Add</button>
+</form>
+
+<div id="notes-container"></div>
+
+<script>
+  const form = document.getElementById('note-form');
+  const input = document.getElementById('note-input');
+  const container = document.getElementById('notes-container');
+
+  const notes = [];
+
+  function randomPosition() {
+    const padding = 60;
+    const x = Math.random() * (container.clientWidth - padding);
+    const y = Math.random() * (container.clientHeight - padding);
+    return {x, y};
+  }
+
+  class Note {
+    constructor(text) {
+      this.text = text;
+      this.el = document.createElement('div');
+      this.el.className = 'note';
+      this.el.textContent = text;
+
+      const pos = randomPosition();
+      this.x = pos.x;
+      this.y = pos.y;
+      this.vx = (Math.random() - 0.5) * 0.5;
+      this.vy = (Math.random() - 0.5) * 0.5;
+
+      this.dragging = false;
+      this.offsetX = 0;
+      this.offsetY = 0;
+
+      this.el.style.left = `${this.x}px`;
+      this.el.style.top = `${this.y}px`;
+
+      // Drag events
+      this.el.addEventListener('mousedown', (e) => {
+        this.dragging = true;
+        this.offsetX = e.clientX - this.x;
+        this.offsetY = e.clientY - this.y;
+        this.el.style.cursor = 'grabbing';
+      });
+
+      window.addEventListener('mouseup', () => {
+        this.dragging = false;
+        this.el.style.cursor = 'grab';
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (this.dragging) {
+          this.x = e.clientX - this.offsetX;
+          this.y = e.clientY - this.offsetY;
+          this.keepInside();
+          this.updatePosition();
+        }
+      });
+
+      container.appendChild(this.el);
+    }
+
+    keepInside() {
+      this.x = Math.min(Math.max(this.x, 0), container.clientWidth - this.el.offsetWidth);
+      this.y = Math.min(Math.max(this.y, 0), container.clientHeight - this.el.offsetHeight);
+    }
+
+    updatePosition() {
+      this.el.style.left = `${this.x}px`;
+      this.el.style.top = `${this.y}px`;
+    }
+
+    update() {
+      if (!this.dragging) {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.keepInside();
+
+        // Bounce on edges
+        if (this.x <= 0 || this.x >= container.clientWidth - this.el.offsetWidth) this.vx *= -1;
+        if (this.y <= 0 || this.y >= container.clientHeight - this.el.offsetHeight) this.vy *= -1;
+
+        this.updatePosition();
+      }
+    }
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (text.length > 0) {
+      const note = new Note(text);
+      notes.push(note);
+      input.value = '';
+    }
+  });
+
+  function animate() {
+    notes.forEach(note => note.update());
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+
+</body>
+</html>
